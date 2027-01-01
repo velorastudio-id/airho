@@ -1,0 +1,42 @@
+name: Batas folder
+
+# pull_request_target memakai versi file ini dari main, jadi PR tidak bisa
+# melonggarkan aturannya sendiri. Jangan pernah menjalankan kode PR di sini.
+on:
+  pull_request_target:
+    branches: [main]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  batas-folder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Periksa folder yang diubah
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)')
+          bad=""
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            case "$BRANCH" in
+              web/*) case "$f" in apps/web/*|package-lock.json) continue ;; esac ;;
+              api/*) case "$f" in apps/api/*|package-lock.json) continue ;; esac ;;
+              contract/*) case "$f" in apps/*|.github/*) ;; *) continue ;; esac ;;
+              setup/*) continue ;;
+              *) echo "::error::Nama branch harus diawali web/, api/, contract/, atau setup/."; exit 1 ;;
+            esac
+            bad="$bad  $f"$'\n'
+          done <<< "$files"
+          if [ -n "$bad" ]; then
+            echo "::error::Branch $BRANCH mengubah file di luar bagiannya."
+            printf '%s' "$bad"
+            exit 1
+          fi
+          echo "Semua perubahan sesuai bagian."
