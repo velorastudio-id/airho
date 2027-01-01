@@ -45,6 +45,7 @@ export const Me = z.object({
   name: z.string(),
   email: z.email(),
   role: Role,
+  isPrimaryOwner: z.boolean(),
   canConfirmPayment: z.boolean(),
 });
 export const Area = z.object({ id: Id, label: z.string(), postalCode: z.string() });

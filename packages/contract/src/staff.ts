@@ -111,15 +111,24 @@ export const FinanceSummary = z.object({
   gabungan: Totals,
 });
 
-// Owner: admin
-export const AdminAccount = z.object({
+// Owner: tim (admin dan owner)
+export const StaffRole = z.enum(["admin", "owner"]);
+/** joined false berarti sudah didaftarkan tetapi belum pernah login. */
+export const StaffAccount = z.object({
   id: Id,
   name: z.string(),
   email: z.email(),
+  role: StaffRole,
+  isPrimaryOwner: z.boolean(),
   active: z.boolean(),
+  joined: z.boolean(),
   canConfirmPayment: z.boolean(),
   telegramLinked: z.boolean(),
 });
-export const AdminInput = z.object({ name: z.string().min(1), email: z.email() });
-export const AdminPatch = z.object({ active: z.boolean(), canConfirmPayment: z.boolean() }).partial();
+/** Cukup nama dan email. Akses aktif saat orangnya login Google dengan email ini. */
+export const StaffInput = z.object({ name: z.string().min(1), email: z.email(), role: StaffRole });
+/** role, isPrimaryOwner, dan semua perubahan pada akun owner hanya boleh dilakukan owner utama. */
+export const StaffPatch = z
+  .object({ role: StaffRole, isPrimaryOwner: z.boolean(), active: z.boolean(), canConfirmPayment: z.boolean() })
+  .partial();
 export const TelegramLink = z.object({ url: z.url(), expiresAt: Waktu });
