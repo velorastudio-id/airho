@@ -13,17 +13,17 @@ Berlaku untuk semua orang dan semua AI di repo ini.
 | Peran | Boleh mengubah | Tidak boleh mengubah |
 |---|---|---|
 | Frontend | `apps/web` | `apps/api` |
-| Backend | `apps/api` | `apps/web` |
-| Keduanya, lewat PR khusus | `packages/contract`, `docs`, file di root | |
+| Backend (pemilik repo) | `apps/api`, `packages/contract`, `docs`, file di root | `apps/web` |
 
 Kalau tugas membutuhkan perubahan di luar batas, berhenti dan laporkan apa yang dibutuhkan. Jangan mengerjakannya diam-diam.
 
 ## Mengubah contract
 
-1. Buat branch `contract/<nama>` yang hanya berisi perubahan contract dan docs.
-2. Ubah schema, lalu jalankan `npm run contract:build` dan `npm run contract:check`.
-3. PR harus disetujui kedua developer sebelum digabung.
-4. Setelah digabung, barulah frontend dan backend memakai perubahan itu.
+Contract diputuskan backend. Frontend yang butuh perubahan menyampaikannya ke backend, atau membuka PR dari branch `contract/<nama>`.
+
+1. Ubah schema, lalu jalankan `npm run contract:build` dan `npm run contract:check`.
+2. Buat commit terpisah yang hanya berisi contract dan docs.
+3. Setelah masuk ke `main`, kabari frontend endpoint atau field apa yang berubah supaya ia pull.
 
 `openapi.json` dibuat otomatis. Jangan diedit manual. Kalau konflik, jalankan ulang `npm run contract:build`.
 
@@ -39,9 +39,10 @@ Kalau tugas membutuhkan perubahan di luar batas, berhenti dan laporkan apa yang 
 
 ## Git
 
-- Jangan bekerja langsung di `main`.
-- Nama branch: `web/<fitur>`, `api/<fitur>`, `contract/<nama>`.
+- Backend (pemilik repo) boleh commit dan push langsung ke `main`. Pull dulu sebelum push, dan jangan pernah force push.
+- Frontend tidak bekerja langsung di `main`. Pakai branch `web/<fitur>`, lalu buka PR.
+- Nama branch untuk PR: `web/<fitur>`, `api/<fitur>`, `contract/<nama>`.
 - `setup/<nama>` hanya untuk pemilik backend, misalnya mengubah `.github`.
 - GitHub memeriksa folder setiap PR. Kalau pemeriksaan **Batas folder** gagal, pindahkan perubahan ke branch yang benar. Jangan mengganti nama branch untuk meloloskannya.
-- Satu PR untuk satu fitur. Ambil `main` terbaru sebelum mulai dan sebelum membuka PR.
+- Satu PR untuk satu fitur, dan satu commit untuk satu hal. Ambil `main` terbaru sebelum mulai dan sebelum membuka PR.
 - Dependensi dipasang dengan `-w`, misalnya `npm install <paket> -w apps/web`. Kalau `package-lock.json` konflik, ambil versi `main` lalu jalankan `npm install`.
