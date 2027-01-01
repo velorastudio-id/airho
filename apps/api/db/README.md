@@ -9,6 +9,8 @@ Isi `DATABASE_URL` di `.env` dengan alamat **Session pooler** dari Supabase, lal
 | `npm run db:status -w @airho/api` | Lihat migrasi yang sudah dan belum dipasang |
 | `npm run db:pasang -w @airho/api` | Pasang migrasi yang belum ada |
 
+Produk contoh ditambahkan dengan `npm run db:contoh -w @airho/api` dan dibersihkan dengan `npm run db:contoh:hapus -w @airho/api`. Bersihkan sebelum toko dibuka.
+
 Migrasi yang sudah dijalankan di server tidak diedit. Perubahan berikutnya memakai file baru, misalnya `0002_chat.sql`.
 
 ## Gambaran

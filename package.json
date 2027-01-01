@@ -1,11 +1,19 @@
 {
   "name": "airho",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "contract:check": "npm run check -w @airho/contract",
     "contract:build": "npm run build -w @airho/contract",
-    "mock": "npm run mock -w @airho/contract"
+    "mock": "npm run mock -w @airho/contract",
+    "api": "npm run dev -w @airho/api",
+    "api:lokal": "npm run lokal -w @airho/api",
+    "api:test": "npm run typecheck -w @airho/api && npm test -w @airho/api"
   },
-  "engines": { "node": ">=24" }
+  "engines": {
+    "node": ">=24"
+  }
 }

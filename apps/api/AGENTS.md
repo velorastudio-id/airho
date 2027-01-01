@@ -3,6 +3,10 @@
 Ikuti juga `AGENTS.md` di root. Hanya ubah folder ini.
 
 - Validasi input dan bentuk respons memakai schema dari `@airho/contract`.
+- Pasang endpoint lewat `pasang()` di `src/bersama/rute.ts`. Input diperiksa dan jawaban disaring otomatis sesuai contract.
+- Error dilempar dengan `Gagal` dari `src/bersama/error.ts`.
+- Setiap fitur punya pengujian di `test/`, memakai database sementara dari `db/lokal.ts`, bukan Supabase.
+- Setelah endpoint jadi, tambahkan ke daftar di `README.md` root.
 - Setiap endpoint memeriksa `access` dan kepemilikan data di server.
 - Pemotongan stok, pembuatan pesanan, dan catatan keuangan terkait berada dalam satu transaksi database.
 - `createOrder`, `adjustStock`, dan `createExpense` menyimpan `Idempotency-Key` supaya percobaan ulang tidak menggandakan data.

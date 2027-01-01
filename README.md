@@ -28,7 +28,16 @@ airho/
 |---|---|
 | `npm install` | Pasang dependensi, butuh Node 24 |
 | `npm run mock` | Jalankan API palsu di `http://localhost:4010` |
+| `npm run api:lokal` | Jalankan API asli dengan produk contoh di `http://localhost:4000`, tanpa `.env` |
+| `npm run api` | Jalankan API dengan Supabase, khusus backend karena butuh `.env` |
+| `npm run api:test` | Uji backend |
 | `npm run contract:build` | Perbarui `openapi.json` setelah schema berubah |
 | `npm run contract:check` | Pastikan contract valid dan `openapi.json` terbaru |
 
 Port lokal: web `3000`, API `4000`, mock `4010`.
+
+## Endpoint yang sudah jadi
+
+API asli baru berisi endpoint di bawah. Selain itu, pakai mock.
+
+- `listCategories`, `listProducts`, `getProduct`

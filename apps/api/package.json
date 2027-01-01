@@ -4,10 +4,27 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "node --watch --env-file=../../.env src/server.ts",
+    "lokal": "node src/lokal.ts",
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
     "db:status": "node --env-file=../../.env db/migrasi.ts --status",
-    "db:pasang": "node --env-file=../../.env db/migrasi.ts"
+    "db:pasang": "node --env-file=../../.env db/migrasi.ts",
+    "db:contoh": "node --env-file=../../.env db/contoh.ts",
+    "db:contoh:hapus": "node --env-file=../../.env db/contoh.ts --hapus"
   },
   "dependencies": {
-    "postgres": "^3.4.12"
+    "@hono/node-server": "^2.2.0",
+    "hono": "^5.0.8",
+    "postgres": "^3.4.12",
+    "zod": "^4.6.7",
+    "@airho/contract": "0.1.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
   }
 }
