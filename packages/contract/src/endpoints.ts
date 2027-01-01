@@ -75,9 +75,9 @@ export const endpoints = {
   listLedger: { method: "GET", path: "/v1/owner/finance/entries", access: "owner", stage: 1, summary: "Catatan uang masuk dan keluar", query: t.LedgerQuery, response: c.page(t.LedgerEntry) },
   createExpense: { method: "POST", path: "/v1/owner/finance/expenses", access: "owner", stage: 1, summary: "Catat uang keluar", body: t.ExpenseInput, response: t.LedgerEntry, status: 201, idempotencyKey: true },
   reverseEntry: { method: "POST", path: "/v1/owner/finance/entries/{entryId}/reverse", access: "owner", stage: 1, summary: "Koreksi catatan dengan catatan pembalik", body: t.ReversalInput, response: t.LedgerEntry, status: 201, errors: ["TIDAK_DITEMUKAN", "STATUS_TIDAK_SESUAI"] },
-  listAdmins: { method: "GET", path: "/v1/owner/admins", access: "owner", stage: 1, summary: "Daftar admin toko", response: list(t.AdminAccount) },
-  createAdmin: { method: "POST", path: "/v1/owner/admins", access: "owner", stage: 1, summary: "Tambah admin toko", body: t.AdminInput, response: t.AdminAccount, status: 201 },
-  updateAdmin: { method: "PATCH", path: "/v1/owner/admins/{adminId}", access: "owner", stage: 1, summary: "Aktifkan admin atau beri izin konfirmasi", body: t.AdminPatch, response: t.AdminAccount, errors: ["TIDAK_DITEMUKAN"] },
+  listStaff: { method: "GET", path: "/v1/owner/staff", access: "owner", stage: 1, summary: "Daftar admin dan owner", response: list(t.StaffAccount) },
+  addStaff: { method: "POST", path: "/v1/owner/staff", access: "owner", stage: 1, summary: "Daftarkan admin lewat email; role owner hanya untuk owner utama", body: t.StaffInput, response: t.StaffAccount, status: 201, errors: ["EMAIL_SUDAH_TERDAFTAR"] },
+  updateStaff: { method: "PATCH", path: "/v1/owner/staff/{staffId}", access: "owner", stage: 1, summary: "Ubah akses staf; akun owner hanya oleh owner utama", body: t.StaffPatch, response: t.StaffAccount, errors: ["TIDAK_DITEMUKAN", "OWNER_UTAMA_TERAKHIR"] },
 
   // Tahap 2, draf
   createChat: { method: "POST", path: "/v1/chats", access: "pembeli", stage: 2, summary: "Mulai chat", body: h.ChatInput, response: h.Chat, status: 201 },

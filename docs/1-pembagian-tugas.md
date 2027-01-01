@@ -11,7 +11,7 @@
 | Server, domain, rilis | ✅ | |
 | Halaman pembeli, admin, dan owner | | ✅ |
 | Tampilan HP, memuat, kosong, dan error | | ✅ |
-| Contract dan docs | Disetujui berdua | Disetujui berdua |
+| Contract dan docs | ✅ | Mengusulkan |
 
 ## Tahap 1: bisa jualan
 

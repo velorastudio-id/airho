@@ -1007,6 +1007,9 @@
                         "owner"
                       ]
                     },
+                    "isPrimaryOwner": {
+                      "type": "boolean"
+                    },
                     "canConfirmPayment": {
                       "type": "boolean"
                     }
@@ -1016,6 +1019,7 @@
                     "name",
                     "email",
                     "role",
+                    "isPrimaryOwner",
                     "canConfirmPayment"
                   ],
                   "additionalProperties": false
@@ -12343,10 +12347,10 @@
         }
       }
     },
-    "/v1/owner/admins": {
+    "/v1/owner/staff": {
       "get": {
-        "operationId": "listAdmins",
-        "summary": "Daftar admin toko",
+        "operationId": "listStaff",
+        "summary": "Daftar admin dan owner",
         "description": "Akses: owner. Tahap 1.",
         "tags": [
           "Tahap 1: owner"
@@ -12381,7 +12385,20 @@
                             "format": "email",
                             "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                           },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "admin",
+                              "owner"
+                            ]
+                          },
+                          "isPrimaryOwner": {
+                            "type": "boolean"
+                          },
                           "active": {
+                            "type": "boolean"
+                          },
+                          "joined": {
                             "type": "boolean"
                           },
                           "canConfirmPayment": {
@@ -12395,7 +12412,10 @@
                           "id",
                           "name",
                           "email",
+                          "role",
+                          "isPrimaryOwner",
                           "active",
+                          "joined",
                           "canConfirmPayment",
                           "telegramLinked"
                         ],
@@ -12494,8 +12514,8 @@
         }
       },
       "post": {
-        "operationId": "createAdmin",
-        "summary": "Tambah admin toko",
+        "operationId": "addStaff",
+        "summary": "Daftarkan admin lewat email; role owner hanya untuk owner utama",
         "description": "Akses: owner. Tahap 1.",
         "tags": [
           "Tahap 1: owner"
@@ -12520,11 +12540,19 @@
                     "type": "string",
                     "format": "email",
                     "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "owner"
+                    ]
                   }
                 },
                 "required": [
                   "name",
-                  "email"
+                  "email",
+                  "role"
                 ]
               }
             }
@@ -12550,7 +12578,20 @@
                       "format": "email",
                       "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                     },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "owner"
+                      ]
+                    },
+                    "isPrimaryOwner": {
+                      "type": "boolean"
+                    },
                     "active": {
+                      "type": "boolean"
+                    },
+                    "joined": {
                       "type": "boolean"
                     },
                     "canConfirmPayment": {
@@ -12564,7 +12605,10 @@
                     "id",
                     "name",
                     "email",
+                    "role",
+                    "isPrimaryOwner",
                     "active",
+                    "joined",
                     "canConfirmPayment",
                     "telegramLinked"
                   ],
@@ -12633,6 +12677,26 @@
               }
             }
           },
+          "409": {
+            "description": "EMAIL_SUDAH_TERDAFTAR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "examples": {
+                  "EMAIL_SUDAH_TERDAFTAR": {
+                    "value": {
+                      "error": {
+                        "code": "EMAIL_SUDAH_TERDAFTAR",
+                        "message": "Contoh error dari mock"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
           "429": {
             "description": "TERLALU_BANYAK_PERMINTAAN",
             "content": {
@@ -12676,10 +12740,10 @@
         }
       }
     },
-    "/v1/owner/admins/{adminId}": {
+    "/v1/owner/staff/{staffId}": {
       "patch": {
-        "operationId": "updateAdmin",
-        "summary": "Aktifkan admin atau beri izin konfirmasi",
+        "operationId": "updateStaff",
+        "summary": "Ubah akses staf; akun owner hanya oleh owner utama",
         "description": "Akses: owner. Tahap 1.",
         "tags": [
           "Tahap 1: owner"
@@ -12691,7 +12755,7 @@
         ],
         "parameters": [
           {
-            "name": "adminId",
+            "name": "staffId",
             "in": "path",
             "required": true,
             "schema": {
@@ -12706,6 +12770,16 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "owner"
+                    ]
+                  },
+                  "isPrimaryOwner": {
+                    "type": "boolean"
+                  },
                   "active": {
                     "type": "boolean"
                   },
@@ -12737,7 +12811,20 @@
                       "format": "email",
                       "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                     },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "admin",
+                        "owner"
+                      ]
+                    },
+                    "isPrimaryOwner": {
+                      "type": "boolean"
+                    },
                     "active": {
+                      "type": "boolean"
+                    },
+                    "joined": {
                       "type": "boolean"
                     },
                     "canConfirmPayment": {
@@ -12751,7 +12838,10 @@
                     "id",
                     "name",
                     "email",
+                    "role",
+                    "isPrimaryOwner",
                     "active",
+                    "joined",
                     "canConfirmPayment",
                     "telegramLinked"
                   ],
@@ -12832,6 +12922,26 @@
                     "value": {
                       "error": {
                         "code": "TIDAK_DITEMUKAN",
+                        "message": "Contoh error dari mock"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "OWNER_UTAMA_TERAKHIR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "examples": {
+                  "OWNER_UTAMA_TERAKHIR": {
+                    "value": {
+                      "error": {
+                        "code": "OWNER_UTAMA_TERAKHIR",
                         "message": "Contoh error dari mock"
                       }
                     }
@@ -16469,6 +16579,8 @@
                   "ONGKIR_TIDAK_TERSEDIA",
                   "STATUS_TIDAK_SESUAI",
                   "CHAT_SUDAH_DIAMBIL",
+                  "EMAIL_SUDAH_TERDAFTAR",
+                  "OWNER_UTAMA_TERAKHIR",
                   "LAYANAN_LUAR_GANGGUAN",
                   "TERLALU_BANYAK_PERMINTAAN",
                   "KESALAHAN_SERVER"

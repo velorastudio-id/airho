@@ -40,6 +40,6 @@ Owner juga bisa membuka semua halaman admin.
 | `admin.airho.my.id/owner/refund` | Setujui atau tolak | `listRefundRequests`, `reviewRefund` |
 | `admin.airho.my.id/owner/keuangan` | Per toko, gabungan, uang keluar, koreksi | `getFinanceSummary`, `listLedger`, `createExpense`, `reverseEntry` |
 | `admin.airho.my.id/owner/produk/:id` | Setujui, harga bertingkat, modal | `ownerGetProduct`, `setPricing`, `setProductStatus` |
-| `admin.airho.my.id/owner/admin` | Tambah, nonaktifkan, beri izin | `listAdmins`, `createAdmin`, `updateAdmin` |
+| `admin.airho.my.id/owner/admin` | Kelola tim: daftarkan lewat email, nonaktifkan, beri izin. Pilihan owner hanya tampil untuk owner utama | `listStaff`, `addStaff`, `updateStaff` |
 | `admin.airho.my.id/owner/nilai-admin` (tahap 2) | Nilai semua admin | `listAdminStats` |
 | `admin.airho.my.id/owner/faq` (tahap 2) | Kelola FAQ | `listFaqs`, `createFaq`, `updateFaq` |

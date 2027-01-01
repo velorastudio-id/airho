@@ -13,6 +13,10 @@
 - Chat: FAQ, lalu AI, lalu admin. Satu tim admin untuk kedua toko.
 - Owner punya akses penuh. Transfer manual dan refund disetujui owner; izin konfirmasi transfer bisa diberikan ke admin tertentu.
 - Frontend memakai Astro dengan React, TypeScript, dan Tailwind CSS.
+- Semua login memakai Google. Admin dan owner cukup didaftarkan emailnya, lalu akses aktif saat login pertama.
+- Owner utama bisa menambah, mengubah, dan menonaktifkan owner. Owner lain hanya mengelola admin. Selalu ada minimal satu owner utama.
+- Database PostgreSQL di Supabase.
+- Harga grosir berlaku per produk, dan varian boleh dicampur.
 - Batas bayar: QRIS 1 jam, transfer manual 24 jam.
 - Chat kembali ke antrean setelah 5 menit tanpa balasan pertama, atau 15 menit setelah percakapan berjalan.
 
@@ -20,7 +24,6 @@
 
 | Usulan | Kenapa |
 |---|---|
-| Pembeli, admin, dan owner login dengan Google; email admin didaftarkan owner | Tidak perlu menyimpan kata sandi |
 | Bukti ditolak memberi waktu baru 24 jam | Pembeli sempat mengunggah ulang |
 | Pembeli hanya bisa membatalkan sendiri sebelum membayar | Setelah itu menyangkut refund |
 | Pesanan selesai otomatis 3 hari setelah paket sampai | Pesanan tidak menggantung |
