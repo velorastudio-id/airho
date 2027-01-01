@@ -1,0 +1,13 @@
+{
+  "name": "@airho/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:status": "node --env-file=../../.env db/migrasi.ts --status",
+    "db:pasang": "node --env-file=../../.env db/migrasi.ts"
+  },
+  "dependencies": {
+    "postgres": "^3.4.12"
+  }
+}

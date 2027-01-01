@@ -2,6 +2,13 @@
 
 PostgreSQL. Tabel ada di schema `airho`, bukan `public`, supaya tidak terbuka lewat Data API Supabase. Jangan menambahkan `airho` ke daftar schema yang dibuka di pengaturan Supabase.
 
+Isi `DATABASE_URL` di `.env` dengan alamat **Session pooler** dari Supabase, lalu:
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run db:status -w @airho/api` | Lihat migrasi yang sudah dan belum dipasang |
+| `npm run db:pasang -w @airho/api` | Pasang migrasi yang belum ada |
+
 Migrasi yang sudah dijalankan di server tidak diedit. Perubahan berikutnya memakai file baru, misalnya `0002_chat.sql`.
 
 ## Gambaran
