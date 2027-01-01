@@ -1,0 +1,11 @@
+{
+  "name": "airho",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "contract:check": "npm run check -w @airho/contract",
+    "contract:build": "npm run build -w @airho/contract",
+    "mock": "npm run mock -w @airho/contract"
+  },
+  "engines": { "node": ">=24" }
+}
