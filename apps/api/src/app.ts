@@ -2,15 +2,22 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import type postgres from "postgres";
 import { Gagal } from "./bersama/error.ts";
+import type { Google } from "./integrasi/google.ts";
+import { ruteAkun } from "./modul/akun/rute.ts";
 import { ruteKatalog } from "./modul/katalog/rute.ts";
 
 export type Pengaturan = {
   rootDomain: string;
+  /** Alamat API dari luar, misalnya https://api.airho.my.id. Dipakai untuk callback Google dan cookie. */
+  apiUrl: string;
   /** Mengizinkan website di localhost. Matikan di server sungguhan. */
   izinkanLokal: boolean;
   /** Alamat dasar foto. Kosong selama fitur unggah belum ada. */
   mediaUrl?: string;
+  /** Kosong berarti login belum disiapkan. */
+  google?: Google;
 };
+export type Server = { app: Hono; sql: postgres.Sql; p: Pengaturan };
 
 export function asalDiizinkan(asal: string, p: Pengaturan) {
   let u: URL;
@@ -34,6 +41,8 @@ export function buatApp(sql: postgres.Sql, p: Pengaturan) {
   });
   app.notFound((c) => c.json({ error: { code: "TIDAK_DITEMUKAN", message: "Alamat ini belum tersedia" } }, 404));
 
-  ruteKatalog(app, sql, p);
+  const s: Server = { app, sql, p };
+  ruteKatalog(s);
+  ruteAkun(s);
   return app;
 }

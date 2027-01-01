@@ -1,6 +1,4 @@
-import type { Hono } from "hono";
-import type postgres from "postgres";
-import type { Pengaturan } from "../../app.ts";
+import type { Server } from "../../app.ts";
 import { Gagal } from "../../bersama/error.ts";
 import { pasang } from "../../bersama/rute.ts";
 
@@ -15,7 +13,8 @@ function bacaPenanda(cursor: string): Penanda {
   throw new Gagal("INPUT_TIDAK_VALID", "Penanda halaman tidak valid", { fields: { cursor: "Tidak valid" } });
 }
 
-export function ruteKatalog(app: Hono, sql: postgres.Sql, p: Pengaturan) {
+export function ruteKatalog(s: Server) {
+  const { sql, p } = s;
   const foto = (path: string | null) => (path && p.mediaUrl ? `${p.mediaUrl.replace(/\/$/, "")}/${path}` : null);
 
   // Produk tampil kalau sudah ditayangkan owner, punya harga, dan punya varian aktif.
@@ -23,7 +22,7 @@ export function ruteKatalog(app: Hono, sql: postgres.Sql, p: Pengaturan) {
     and exists (select 1 from airho.price_tiers t where t.product_id = p.id)
     and exists (select 1 from airho.variants v where v.product_id = p.id and v.active)`;
 
-  pasang(app, "listCategories", async ({ query }) => ({
+  pasang(s, "listCategories", async ({ query }) => ({
     items: (await sql`
       select c.id, c.store, c.name from airho.categories c
       where ${query.store ? sql`c.store = ${query.store}` : sql`true`}
@@ -31,7 +30,7 @@ export function ruteKatalog(app: Hono, sql: postgres.Sql, p: Pengaturan) {
       order by c.store, c.name`) as unknown as { id: string; store: "fashion" | "skincare"; name: string }[],
   }));
 
-  pasang(app, "listProducts", async ({ query: q }) => {
+  pasang(s, "listProducts", async ({ query: q }) => {
     const penanda = q.cursor ? bacaPenanda(q.cursor) : null;
     const cari = q.q?.trim().replace(/[\\%_]/g, "\\$&");
     const baris = await sql`
@@ -62,7 +61,7 @@ export function ruteKatalog(app: Hono, sql: postgres.Sql, p: Pengaturan) {
     };
   });
 
-  pasang(app, "getProduct", async ({ params }) => {
+  pasang(s, "getProduct", async ({ params }) => {
     const [r] = await sql`
       select p.id, p.slug, p.store, p.category_id, p.name, p.description, p.bpom_number,
         (select json_agg(json_build_object('minQty', t.min_qty, 'unitPrice', t.unit_price) order by t.min_qty)

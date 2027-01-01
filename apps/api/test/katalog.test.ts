@@ -8,7 +8,7 @@ import { asalDiizinkan, buatApp } from "../src/app.ts";
 
 const lokal = await buatDatabaseLokal();
 const { sql } = lokal;
-const p = { rootDomain: "airho.my.id", izinkanLokal: false };
+const p = { rootDomain: "airho.my.id", apiUrl: "https://api.airho.my.id", izinkanLokal: false };
 const app = buatApp(sql, p);
 const ambil = async (path: string) => {
   const r = await app.request(path);

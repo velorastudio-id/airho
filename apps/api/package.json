@@ -11,6 +11,7 @@
     "test": "node --test \"test/*.test.ts\"",
     "db:status": "node --env-file=../../.env db/migrasi.ts --status",
     "db:pasang": "node --env-file=../../.env db/migrasi.ts",
+    "db:owner": "node --env-file=../../.env db/owner.ts",
     "db:contoh": "node --env-file=../../.env db/contoh.ts",
     "db:contoh:hapus": "node --env-file=../../.env db/contoh.ts --hapus"
   },

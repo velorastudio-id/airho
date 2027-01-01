@@ -41,3 +41,4 @@ Port lokal: web `3000`, API `4000`, mock `4010`.
 API asli baru berisi endpoint di bawah. Selain itu, pakai mock.
 
 - `listCategories`, `listProducts`, `getProduct`
+- `getMe`, `logout`, dan login Google lewat `GET /v1/auth/google?returnTo=<alamat halaman>`. Butuh `GOOGLE_CLIENT_ID`, jadi belum jalan di `api:lokal`.

@@ -8,6 +8,7 @@ Isi `DATABASE_URL` di `.env` dengan alamat **Session pooler** dari Supabase, lal
 |---|---|
 | `npm run db:status -w @airho/api` | Lihat migrasi yang sudah dan belum dipasang |
 | `npm run db:pasang -w @airho/api` | Pasang migrasi yang belum ada |
+| `npm run db:owner -w @airho/api` | Buat owner utama pertama dari `OWNER_EMAIL` |
 
 Produk contoh ditambahkan dengan `npm run db:contoh -w @airho/api` dan dibersihkan dengan `npm run db:contoh:hapus -w @airho/api`. Bersihkan sebelum toko dibuka.
 
@@ -43,7 +44,7 @@ erDiagram
 
 - Staf didaftarkan dengan **email saja**. Saat ia login Google dengan email itu, `google_sub` terisi dan aksesnya langsung aktif. Hanya terima email yang `email_verified` dari Google.
 - Setelah `google_sub` terisi, login dicocokkan dengan `google_sub`, bukan email.
-- Owner utama pertama dibuat dari `OWNER_EMAIL` saat server disiapkan, bukan dari halaman web.
+- Owner utama pertama dibuat dari `OWNER_EMAIL` dengan `db:owner` saat server disiapkan, bukan dari halaman web.
 - Menonaktifkan staf juga menghapus baris `sessions` miliknya.
 - Setiap perubahan peran dan izin ditulis ke `audit_logs`.
 
